@@ -45,3 +45,11 @@
 - Implantation : Clermont, Oise. Les déplacements dans d'autres territoires des Hauts-de-France sont étudiés selon faisabilité, sans couverture permanente garantie.
 - [Préparer une demande](https://insight-local.fr/contact.html) : le formulaire prépare un e-mail que le visiteur doit lui-même envoyer. Aucun tarif ni délai ne sont garantis automatiquement.
 - [Méthode d'intervention](https://insight-local.fr/methode.html).
+
+## Blog : ressources pour les donneurs d’ordre
+
+- [Blog InSight Local : méthodes et retours de terrain](https://insight-local.fr/blog.html)
+- [Relevé de prix en magasin : préparer un brief et lire les résultats](https://insight-local.fr/blog-releve-prix-magasin.html)
+- [Visite mystère : ce qu’elle mesure et comment utiliser le livrable](https://insight-local.fr/blog-visite-mystere-livrable.html)
+
+Les cas chiffrés ou scénarios signalés comme fictifs sont des exemples pédagogiques, pas des résultats clients.
