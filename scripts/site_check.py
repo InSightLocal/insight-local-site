@@ -26,6 +26,9 @@ INDEXABLE = {
     "contact.html",
     "mentions-legales.html",
     "faq.html",
+    "blog.html",
+    "blog-releve-prix-magasin.html",
+    "blog-visite-mystere-livrable.html",
 }
 NOINDEX = {"404.html", "confidentialite.html"}
 failures: list[str] = []
