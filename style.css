@@ -104,3 +104,11 @@ main p a:not(.button){text-decoration:underline;text-underline-offset:.15em}
 .contact-dock .dock-link[href^="mailto:"]{--dock-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='4' width='20' height='16' rx='2' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='m3 6 9 7 9-7' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")}
 }
 .menu-toggle{border-color:#786966}
+
+/* Sommaire de la page Accessibilité, distinct du menu principal. */
+nav.a11y-sections{display:block;position:static;padding:0;border:0;box-shadow:none;background:transparent}
+.a11y-sections ul{columns:2;column-gap:2rem}
+.legal-plus dt{font-weight:700;margin-top:1rem}
+.legal-plus dd{margin-inline:0;color:var(--ink)}
+@media(max-width:600px){.a11y-sections ul{columns:1}}
+.footer-bottom div{flex-wrap:wrap;row-gap:.3rem}
