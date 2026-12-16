@@ -88,4 +88,4 @@ nav#navigation>a{min-height:44px;display:flex;align-items:center}
 .field input,.field textarea,.field select{border-color:#786966}
 .field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline-color:#785519}
 /* Le défilement au clavier doit suivre le focus, sans concurrence avec l’animation. */
-html:has(:focus-visible){scroll-behavior:auto;scroll-padding-bottom:85px}
+html{scroll-behavior:auto;scroll-padding-bottom:85px}
