@@ -89,3 +89,5 @@ nav#navigation>a{min-height:44px;display:flex;align-items:center}
 .field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline-color:#785519}
 /* Le défilement au clavier doit suivre le focus, sans concurrence avec l’animation. */
 html{scroll-behavior:auto;scroll-padding-bottom:85px}
+
+.a11y-section-title{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
