@@ -84,3 +84,8 @@ nav#navigation>a{min-height:44px;display:flex;align-items:center}
 #mission-form [aria-invalid="true"]{border:2px solid #65091b}
 /* Les numéros de service sont du texte, pas des ornements. */
 .number{color:#785519}
+/* Contraste des limites de champs et du repère clavier sur fond clair. */
+.field input,.field textarea,.field select{border-color:#786966}
+.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline-color:#785519}
+/* Le défilement au clavier doit suivre le focus, sans concurrence avec l’animation. */
+html:has(:focus-visible){scroll-behavior:auto;scroll-padding-bottom:85px}
