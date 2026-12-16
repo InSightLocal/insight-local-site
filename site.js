@@ -33,6 +33,61 @@ const status = document.getElementById('mission-status');
 const preview = document.getElementById('mail-preview');
 const previewText = document.getElementById('mail-preview-text');
 
+// Garder la validation native sans JavaScript ; avec JavaScript, rendre les erreurs visibles et annoncées.
+const errorSummary = document.getElementById('mission-errors');
+const formFields = form ? Array.from(form.elements).filter(field => field.willValidate && field.labels?.length) : [];
+
+if (form && errorSummary) {
+  form.noValidate = true;
+  form.addEventListener('input', ({ target }) => {
+    if (formFields.includes(target) && target.validity.valid) clearFieldError(target);
+    if (!formFields.some(field => field.hasAttribute('aria-invalid'))) errorSummary.textContent = '';
+  });
+}
+
+function clearFieldError(field) {
+  const errorId = field.id + '-error';
+  document.getElementById(errorId)?.remove();
+  field.removeAttribute('aria-invalid');
+  const descriptions = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errorId);
+  if (descriptions.length) field.setAttribute('aria-describedby', descriptions.join(' '));
+  else field.removeAttribute('aria-describedby');
+}
+
+function validateMission() {
+  if (!errorSummary) return form.reportValidity();
+  if (status) status.textContent = '';
+  let firstInvalid;
+  for (const field of formFields) {
+    clearFieldError(field);
+    if (field.validity.valid) continue;
+    firstInvalid ||= field;
+    const error = document.createElement('span');
+    error.id = field.id + '-error';
+    error.className = 'mission-field-error';
+    if (field.validity.valueMissing) {
+      error.textContent = field.tagName === 'SELECT' ? 'Choisissez une option.' : 'Renseignez ce champ obligatoire.';
+    } else if (field.validity.typeMismatch && field.type === 'email') {
+      error.textContent = 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.';
+    } else if (field.validity.tooShort) {
+      error.textContent = 'Saisissez au moins ' + field.minLength + ' caractères.';
+    } else {
+      error.textContent = 'Vérifiez la valeur saisie dans ce champ.';
+    }
+    field.after(error);
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+  }
+  if (!firstInvalid) {
+    errorSummary.textContent = '';
+    return true;
+  }
+  errorSummary.textContent = 'La demande n’a pas été préparée. Corrigez les champs signalés.';
+  firstInvalid.focus({ preventScroll: true });
+  (firstInvalid.closest('.field') || firstInvalid).scrollIntoView({ block: 'center', behavior: 'instant' });
+  return false;
+}
+
 function makeMessage() {
   const data = new FormData(form);
   const value = key => String(data.get(key) || '').trim();
@@ -55,7 +110,7 @@ function makeMessage() {
 
 form?.addEventListener('submit', event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
+  if (!validateMission()) return;
   const { subject, body } = makeMessage();
   if (status) status.textContent = 'Votre messagerie va s’ouvrir : le message ne partira que lorsque vous validerez son envoi.';
   window.location.href = 'mailto:insight.local@icloud.com?subject='
@@ -63,7 +118,7 @@ form?.addEventListener('submit', event => {
 });
 
 document.getElementById('copy-mission')?.addEventListener('click', async () => {
-  if (!form?.reportValidity()) return;
+  if (!form || !validateMission()) return;
   const { subject, body } = makeMessage();
   const fullMessage = 'Destinataire : insight.local@icloud.com\nObjet : ' + subject + '\n\n' + body;
   if (preview && previewText) {

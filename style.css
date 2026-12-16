@@ -77,3 +77,10 @@ nav#navigation>a{min-height:44px;display:flex;align-items:center}
 .related-section .related-grid{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.related-grid a:hover{transform:none}}
+
+/* Erreurs du formulaire de contact : indication textuelle et repère visible. */
+.mission-field-error,.mission-errors{color:#65091b;font-size:.875rem;line-height:1.55;font-weight:700}
+.mission-errors:empty{margin:0}
+#mission-form [aria-invalid="true"]{border:2px solid #65091b}
+/* Les numéros de service sont du texte, pas des ornements. */
+.number{color:#785519}
