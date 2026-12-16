@@ -95,3 +95,4 @@ html{scroll-behavior:auto;scroll-padding-bottom:85px}
 /* Respect de l’espacement personnalisé et repérage des liens dans le texte. */
 main h1{overflow-wrap:anywhere}
 main p a:not(.button){text-decoration:underline;text-underline-offset:.15em}
+.info-table caption{text-align:left;font-weight:700;padding:.65rem .8rem;background:var(--sand);color:var(--ink)}
