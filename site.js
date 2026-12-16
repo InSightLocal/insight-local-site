@@ -135,3 +135,20 @@ document.getElementById('copy-mission')?.addEventListener('click', async () => {
     if (status) status.textContent = 'Le texte est affiché ci-dessous : copiez-le et envoyez-le depuis votre messagerie.';
   }
 });
+
+// Un en-tête ou le bandeau fixe ne doit pas recouvrir l’élément atteint au clavier.
+document.addEventListener('focusin', ({ target }) => {
+  if (!(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
+  window.requestAnimationFrame(() => {
+    if (document.activeElement !== target) return;
+    const header = document.querySelector('body > header');
+    const dock = document.querySelector('.contact-dock');
+    if (target.closest('header, .contact-dock, .skip')) return;
+    const rect = target.getBoundingClientRect();
+    const top = header?.getBoundingClientRect().bottom || 0;
+    const bottom = dock?.getBoundingClientRect().top || window.innerHeight;
+    if (rect.top < top + 5 || rect.bottom > bottom - 5) {
+      target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    }
+  });
+});
