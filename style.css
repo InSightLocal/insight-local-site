@@ -128,3 +128,16 @@ nav.a11y-sections{display:block;position:static;padding:0;border:0;box-shadow:no
 .footer-bottom .footer-linkedin{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;color:#fff;background:#0a66c2;border:1px solid #e1c7ac;border-radius:6px;line-height:1;text-decoration:none}
 .footer-bottom .footer-linkedin:hover{background:#084c92}
 .footer-bottom .footer-linkedin:focus-visible{outline:3px solid #f3c77a;outline-offset:3px}
+
+/* Raccourci LinkedIn dans l’en-tête, séparé du menu principal. */
+.nav{gap:clamp(12px,1.8vw,24px)}
+.nav>.header-linkedin{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;color:#fff;background:#0a66c2;border:1px solid #e1c7ac;border-radius:6px;line-height:1;text-decoration:none}
+.nav>.header-linkedin:hover{background:#084c92}
+.nav>.header-linkedin:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+@media(max-width:900px){
+ .nav{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;column-gap:clamp(8px,2.4vw,16px)}
+ .nav>.brand{max-width:100%}
+ .nav>.menu-toggle{grid-column:2;grid-row:1}
+ .nav>.header-linkedin{grid-column:3;grid-row:1}
+ html:not(.js) .nav>#navigation{grid-column:1/-1;grid-row:2;margin-block-end:12px}
+}
